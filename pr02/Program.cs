@@ -61,18 +61,10 @@
 
             Console.WriteLine("\nСуммарный уровень загрязнения по районам: ");
 
-            
-            for (int i = 0; i < air.GetLength(0); i++)
-            {
-                int summa = 0;
 
-                for (int j = 0; j < air.GetLength(1); j++)
-                {
-                    summa += air[i, j];
-                }
-                Console.WriteLine($"  Район №{i+1}: {summa}");
-            }
-
+            int max_air = air[0, 0];
+            int r = 0;
+            int s = 0;
 
             for (int i = 0; i < air.GetLength(0); i++)
             {
@@ -81,9 +73,25 @@
                 for (int j = 0; j < air.GetLength(1); j++)
                 {
                     summa += air[i, j];
+
+                    if (air[i, j] > max_air)
+                    {
+                        max_air = air[i, j];
+                        r = i;
+                        s = j;
+                    }
                 }
                 Console.WriteLine($"  Район №{i + 1}: {summa}");
             }
+
+            Console.WriteLine($"Самый грязное место: район - {r + 1}, " +
+                $"улица - {s + 1}, " +
+                $"загрязненность {max_air}");
+
+
+           
+
+
 
 
         }
