@@ -74,7 +74,17 @@
             }
 
 
-            
+            for (int i = 0; i < air.GetLength(0); i++)
+            {
+                int summa = 0;
+
+                for (int j = 0; j < air.GetLength(1); j++)
+                {
+                    summa += air[i, j];
+                }
+                Console.WriteLine($"  Район №{i + 1}: {summa}");
+            }
+
 
         }
     }
